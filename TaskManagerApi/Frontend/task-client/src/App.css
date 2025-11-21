@@ -1,0 +1,144 @@
+/* App.css */
+body{
+  position: relative;
+  justify-content: center;
+}
+
+.app-container {
+  max-width: 600px;
+  /* margin: 50px auto; */
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #f0f8ff; /* Màu nền xanh nhạt */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.app-title {
+  text-align: center;
+  color: #007bff;
+  margin-bottom: 30px;
+}
+
+/* --- Task Input/Add Row --- */
+.task-input-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-input-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  flex-grow: 1;
+  background-color: #ccc;
+}
+
+.add-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: 560px;
+}
+
+.save-button{
+  background-color: #007bff;
+}
+
+.save-button:hover{
+  background-color: #0056b3;
+}
+
+.cancel-button{
+  background-color: #c13e3e;
+  margin-left: 8px;
+}
+
+.cancel-button:hover{
+  background-color: #a53535;
+}
+
+.add-button:hover {
+  background-color: #0056b3;
+}
+
+/* --- Filter Dropdown --- */
+.task-controls {
+  margin-bottom: 15px;
+}
+
+.task-filter-container {
+    position: relative;
+    margin-top: 28px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.task-filter-select {
+  padding: 8px 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: black;
+}
+
+/* --- Task List/Table --- */
+.task-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 5px; /* Tạo khoảng cách giữa các hàng */
+  background-color: white;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 28px;
+}
+
+.task-table th, .task-table td {
+  padding: 10px;
+  text-align: left;
+  color: black;
+}
+
+.task-table thead tr {
+  background-color: #f8f9fa;
+}
+
+.task-item {
+  border-bottom: 1px solid #eee;
+}
+
+/* --- Status Badge (Trạng thái) --- */
+.status-badge {
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 0.9em;
+  font-weight: bold;
+}
+
+.Doing {
+  background-color: #e6f7ff;
+  color: #007bff;
+  border: 1px solid #007bff;
+}
+
+.Done {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #155724;
+}
+
+/* --- Actions (Edit/Delete) --- */
+.task-actions {
+  text-align: right;
+  width: 80px;
+}
+
+.task-action-icon {
+  margin-left: 10px;
+  cursor: pointer;
+  font-size: 1.2em;
+}
