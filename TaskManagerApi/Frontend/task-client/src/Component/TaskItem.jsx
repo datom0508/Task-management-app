@@ -1,22 +1,19 @@
 import React from 'react';
 
 function TaskItem({ task, deleteTask, updateTask }) {
-  if (!task) return null; // phòng thủ nếu truyền task undefined
+  if (!task) return null;
 
   const handleDelete = () => {
     deleteTask && deleteTask(task.id);
   };
 
   const openEdit = () => {
-    // gọi hàm updateTask từ parent để mở form edit (parent sẽ setEditingTask)
     updateTask && updateTask(task);
   };
 
-  // an toàn: đảm bảo status là string trước khi gọi replace
   const statusText = (task.status ?? '').toString();
   const statusClass = statusText.replace(/\s/g, '-') || 'unknown';
 
-  // Hiển thị dueDate dưới dạng ngày thân thiện, nếu có
   let dueDateText = '-';
   if (task.dueDate) {
     try {
@@ -37,12 +34,10 @@ function TaskItem({ task, deleteTask, updateTask }) {
         </span>
       </td>
       <td className="task-actions">
-        {/* mở form edit */}
         <span onClick={openEdit} className="task-action-icon edit-icon" role="button" title="Edit">
           ✏️
         </span>
 
-        {/* only show delete when Done */}
         {statusText === 'Done' && (
           <span onClick={handleDelete} className="task-action-icon delete-icon" role="button" title="Delete">
             🗑️

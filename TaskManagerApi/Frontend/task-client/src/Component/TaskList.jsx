@@ -1,4 +1,3 @@
-// TaskList.js
 import React from 'react';
 import TaskItem from './TaskItem';
 
@@ -17,7 +16,6 @@ function TaskList({ tasks, deleteTask, updateTask }) {
         <tbody>
           {Array.isArray(tasks) && tasks.length > 0 ? (
             tasks.map((task, idx) => (
-              // nếu task.id undefined thì dùng fallback `${idx}-${task?.title}`
               <TaskItem
                 key={task?.id ?? `${idx}-${task?.title ?? 'task'}`}
                 task={task}

@@ -6,7 +6,6 @@ function TaskInput({ onSave, onCancel, editingTask }) {
   const [dueDate, setDueDate] = useState('');
   const [status, setStatus] = useState('Doing');
 
-  // Khi editingTask thay đổi → load dữ liệu lên form
   useEffect(() => {
     if (editingTask) {
       setTitle(editingTask.title);

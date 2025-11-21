@@ -11,7 +11,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
 
-  const [editingTask, setEditingTask] = useState(null); // ⭐ NEW
+  const [editingTask, setEditingTask] = useState(null);
 
   useEffect(() => {
     const fetchTasks = async () => {
@@ -27,7 +27,6 @@ function App() {
     fetchTasks();
   }, []);
 
-  // ADD
   const addTaskHandler = async ({ title, dueDate }) => {
     try {
       const newTask = await TaskService.addTask({ title, dueDate });
@@ -38,7 +37,6 @@ function App() {
     }
   };
 
-  // UPDATE
   const updateTaskHandler = async ({ id, title, status, dueDate }) => {
     try {
       const updated = await TaskService.updateTask(id, { title: title, status: status, dueDate: dueDate });
@@ -50,7 +48,6 @@ function App() {
     }
   };
 
-  // DELETE
   const deleteTaskHandler = async (taskId) => {
     try {
       await TaskService.deleteTask(taskId);
@@ -80,7 +77,7 @@ function App() {
         <TaskInput
         onSave={editingTask ? updateTaskHandler : addTaskHandler}
         onCancel={() => { setShowForm(false); setEditingTask(null); }}
-        editingTask={editingTask}   // ⭐ NEW
+        editingTask={editingTask}
         />
       )}
 
@@ -89,7 +86,7 @@ function App() {
       <TaskList
         tasks={filteredTasks}
         deleteTask={deleteTaskHandler}
-        updateTask={task => { setEditingTask(task); setShowForm(true); }} // ⭐ NEW open edit form
+        updateTask={task => { setEditingTask(task); setShowForm(true); }}
       />
     </div>
   );

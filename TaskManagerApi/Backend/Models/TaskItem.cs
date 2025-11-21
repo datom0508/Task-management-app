@@ -1,5 +1,3 @@
-
-// TaskItem.cs
 namespace TaskManagerApi.Models
 {
     public class TaskItem

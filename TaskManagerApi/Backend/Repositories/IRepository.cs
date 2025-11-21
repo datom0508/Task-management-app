@@ -1,5 +1,3 @@
-
-// IRepository.cs
 using System.Linq.Expressions;
 namespace TaskManagerApi.Repositories;
 public interface IRepository<T> where T : class

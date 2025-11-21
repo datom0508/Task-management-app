@@ -1,5 +1,3 @@
-
-// TaskService.cs
 using TaskManagerApi.Dtos;
 using TaskManagerApi.Models;
 using TaskManagerApi.Repositories;
@@ -42,7 +40,6 @@ namespace TaskManagerApi.Services
             var entity = new TaskItem
             {
                 Title = input.Title.Trim(),
-                // Status = input.Status ?? "Pending",
                 DueDate = input.DueDate
             };
 

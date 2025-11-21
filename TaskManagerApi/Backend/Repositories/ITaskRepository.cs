@@ -1,5 +1,3 @@
-
-// ITaskRepository.cs
 using TaskManagerApi.Models;
 namespace TaskManagerApi.Repositories;
 public interface ITaskRepository : IRepository<TaskItem>

@@ -8,7 +8,6 @@ const api = axios.create({
 });
 
 const TaskService = {
-  // 2. Lấy tất cả Tasks
   getAllTasks: async () => {
     try {
       const response = await api.get('/');
@@ -16,14 +15,12 @@ const TaskService = {
       return response.data; 
     } catch (error) {
       console.error("Lỗi khi lấy tasks:", error);
-      throw error; // Ném lỗi để component App xử lý
+      throw error; 
     }
   },
 
-  // 3. Thêm một Task mới
   addTask: async (taskData) => {
     try {
-      // taskData bao gồm { name, dueDate }
       const response = await api.post('/', taskData);
       return response.data;
     } catch (error) {
@@ -32,7 +29,6 @@ const TaskService = {
     }
   },
 
-  // 4. Cập nhật Task theo ID
   updateTask: async (taskId, updates) => {
     try {
       const response = await api.put(`/${taskId}`, updates);
@@ -43,7 +39,6 @@ const TaskService = {
     }
   },
 
-  // 5. Xóa Task theo ID
   deleteTask: async (taskId) => {
     try {
       await api.delete(`/${taskId}`);
